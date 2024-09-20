@@ -57,3 +57,53 @@ As for what is actually on this board, there's not much. You'll note that the IC
 
 - LTC1751 Charge Pump - attempts to produce 10V from the supplied voltage at the battery terminal. This is critical since driving power mosfets like the ones used requires voltages in the neighborhood of 10V to switch them properly. The actual amount of energy used for this process is fairly low so I chose to use a charge pump to save on space.
 - LTC7061 FET Driver - is what actually drives the FETs. This makes it very easy to drive a half-bridge FET configuration with extra safety features to prevent short circuiting the voltage supply to ground.
+
+## Components
+
+Stencil from OSH Stencils, only ordered the one I needed for the Digital board since I can throw the cutdown board together without one.
+
+Batteries from HobbyKing. Not my favorite vendor but I needed a small capacity 1S LiPo that could dump 3A and they had some cells that claimed to do this, for much less than $30 a pop.
+
+Everything else was from these two DigiKey lists, one for each board. There's purposeful overlap between to two where components can be the same (capacitors mostly).
+
+https://www.digikey.com/en/mylists/list/FE2V6D2R7P
+
+https://www.digikey.com/en/mylists/list/F9UPXKBF5G
+
+## Sims
+
+I threw together the cutdown board as an LTSpice sim to play around with it before ordering. You'll note that it's absurdly basic.
+
+![alt text](image.png)
+
+There is no modeling of parasitics and the PI loop is essentially analog and ideal.
+
+This is because I'm not particularly knowledge of how to model those things, and the amount of power and cost involved here means that it's faster to just try the design in the lab since it's not particularly expensive or dangerous if it fails miserably.
+
+Nonetheless, the result from this sim shows a very damped response which is pretty much what I want since there's no load transients involved (it's just a resistor).
+
+A sim can only be so good though so hopefully the real thing behaves how I think it will.
+
+## Software
+
+This is once again a new adventure. New MCU = new software :)
+
+I won't repeat all of the info you can find in `Firmware/gen_proj/README.md` but I will talk about it some.
+
+First and foremost I don't like vendor IDEs. While they sometimes include really nice conveniences and features that make development easier, I find myself often wasting time trying to understand what's happening behind the scenes when debugging something.
+
+**In true C purist fashion, just give me a `Makefile`**
+
+So here's what I did, I pulled the basic `main.c`, `syscalls.c`, and `sysmem.c` out of a generated STM32CubeIDE project and dumped them into my own project with the help of Google. I also stole the CubeIDE generated linker script.
+
+I then downloaded the ARM CMSIS and STM32L4 CMSIS components, along with the STM32L4 HAL and Low Layer (LL) drivers. All of these things are included as submodules so that they can be updated and versioned easily.
+
+The CMSIS components give basic startup logic and system configuration. `syscalls` and `sysmem` are needed to get compilation to work properly, I'm not entirely sure why but I don't think it matters for this application.
+
+Most critically, the LL drivers in particular make using peripherals easier. The ST HAL is also available but it seems like more than is necessary for this application. It seems to border on being an RTOS which I don't want right now.
+
+I then took a fancy Makefile from the internet and updated it to compile all the source files from the relevant directories and link them together into the needed `.elf` file.
+
+This approaches means that I shouldn't need the CubeIDE for this project. At the worst, I made use it to generate some of the special blackmagic that is needed on some occasions. Hopefully that won't be necessary though.
+
+I have yet to really write demo software yet though because of other work
