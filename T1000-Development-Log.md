@@ -58,6 +58,17 @@ As for what is actually on this board, there's not much. You'll note that the IC
 - LTC1751 Charge Pump - attempts to produce 10V from the supplied voltage at the battery terminal. This is critical since driving power mosfets like the ones used requires voltages in the neighborhood of 10V to switch them properly. The actual amount of energy used for this process is fairly low so I chose to use a charge pump to save on space.
 - LTC7061 FET Driver - is what actually drives the FETs. This makes it very easy to drive a half-bridge FET configuration with extra safety features to prevent short circuiting the voltage supply to ground.
 
+### Assembly
+
+Did first pass assembly of the digital board on 9/25/2024. Took about 4 hours which was longer than I had hoped. That being said there are 98 footprints on the board, not all of them were placed but 90 probably were.
+
+Since I did it in Terrapin Works, I got some lovely pictures with their fancy microscope. Some touch-up work will be required.
+
+![alt text](0002.bmp)
+![alt text](0003.bmp)
+![alt text](0004.bmp)
+![alt text](0005.bmp)
+
 ## Components
 
 Stencil from OSH Stencils, only ordered the one I needed for the Digital board since I can throw the cutdown board together without one.
