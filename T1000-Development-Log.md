@@ -64,10 +64,10 @@ Did first pass assembly of the digital board on 9/25/2024. Took about 4 hours wh
 
 Since I did it in Terrapin Works, I got some lovely pictures with their fancy microscope. Some touch-up work will be required.
 
-![alt text](0002.bmp)
-![alt text](0003.bmp)
-![alt text](0004.bmp)
-![alt text](0005.bmp)
+![alt text](0002.png)
+![alt text](0003.png)
+![alt text](0004.png)
+![alt text](0005.png)
 
 ## Components
 
