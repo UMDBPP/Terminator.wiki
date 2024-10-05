@@ -69,6 +69,9 @@ Since I did it in Terrapin Works, I got some lovely pictures with their fancy mi
 ![alt text](0004.png)
 ![alt text](0005.png)
 
+- I'm very pleased with the alignment of U3, will need to check for bridging before I power it up but it looks good.
+- USB connector bridging like it does every time, my paste application wasn't very great this time around so that might be the issue, need to investigate better methods for paste application.
+
 ## Components
 
 Stencil from OSH Stencils, only ordered the one I needed for the Digital board since I can throw the cutdown board together without one.
@@ -118,3 +121,13 @@ I then took a fancy Makefile from the internet and updated it to compile all the
 This approaches means that I shouldn't need the CubeIDE for this project. At the worst, I made use it to generate some of the special blackmagic that is needed on some occasions. Hopefully that won't be necessary though.
 
 I have yet to really write demo software yet though because of other work
+
+## Debug
+
+Now that I have something assembled in a reasonable fashion I can start making sure it works at the hardware level. This stuff is all be tracked as issues so I can check them off when completed and track the steps to fix.
+
+1. First thing I figured out that I did wrong: This SKU only has one comparator. Not the end of the world but a mistake nonetheless.
+
+2. USB DFU does not appear to be working.
+
+3. I got a connection with an ST-Link that appeared to be fully working for a couple of minutes. It stopped working now but I think that's because my connections are a very quick bodge job.
