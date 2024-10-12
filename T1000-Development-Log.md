@@ -118,9 +118,21 @@ Most critically, the LL drivers in particular make using peripherals easier. The
 
 I then took a fancy Makefile from the internet and updated it to compile all the source files from the relevant directories and link them together into the needed `.elf` file.
 
-This approaches means that I shouldn't need the CubeIDE for this project. At the worst, I made use it to generate some of the special blackmagic that is needed on some occasions. Hopefully that won't be necessary though.
+This approaches means that I shouldn't need the CubeIDE for this project. At the worst, I made use it to generate some of the special blackmagic that is needed on some occasions. Hopefully that won't be necessary though
 
-I have yet to really write demo software yet though because of other work
+I have yet to really write demo software yet though because of other work.
+
+### SPI
+
+The first thing I have started working on is SPI because being able to log data to FRAM is crucial. I now have the beginnings of working SPI, I can read the device ID of an FRAM breakout I have. Now that I have worked out some of the issues with my development setup and familiarized myself with ST's LL drivers, the rest should go more quickly.
+
+10/12/2024 - SPI reading and writing working correctly now, lifted code (link in function comment) from an example online to get it negotiating the buffers correctly (both tx, then rx, every access).
+
+### littleFS
+
+Originally tried to port FatFS. Unfortunately FAT requires at least 128 blocks with minimum 512 byte size. This isn't possible on the FRAM I'm going to be using so I had to pivot to littleFS.
+
+I had originally looked into porting littleFS a while ago but something just wouldn't click in my brain with it. Wahtever that was, it's no longer an issue and the port was mostly pain free. Now the boot_count example works so after a little more testing it looks like I'll have filesystem/logging pretty much done.
 
 ## Debug
 
@@ -131,3 +143,5 @@ Now that I have something assembled in a reasonable fashion I can start making s
 2. USB DFU does not appear to be working.
 
 3. I got a connection with an ST-Link that appeared to be fully working for a couple of minutes. It stopped working now but I think that's because my connections are a very quick bodge job.
+
+10/11/2024 - I made a quick board revision to clean up a few issues and switch the MCU to a QFN package. The wafer level package has merits but being able to visually verify most of the connections is more important right now.
