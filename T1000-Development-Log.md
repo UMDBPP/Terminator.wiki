@@ -189,3 +189,7 @@ Now that I have something assembled in a reasonable fashion I can start making s
 10/20/2024 - assembled the revision and got the device to present and connect over USB DFU. Oddly it presents as an STM32L412 when it's an STM32L422. I think that's a bug in the STM32CubeProgrammer application since I seriously doubt Mouser sent me the wrong part and that the package marking is wrong. Either way the device is definitely working better on this board than the previous one. Excited to run software on it and get it hooked up to the power stage. 
 
 ![alt text](SCR-20241020-pmj.png)
+
+- PWM output works
+- SPI, FRAM, and littleFS demo all work
+- Working on getting I2C to work, it seems that the data line is correctly functioning but the clock line is completely unstable which means comms don't work
