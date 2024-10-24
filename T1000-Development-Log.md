@@ -193,3 +193,4 @@ Now that I have something assembled in a reasonable fashion I can start making s
 - PWM output works
 - SPI, FRAM, and littleFS demo all work
 - Working on getting I2C to work, it seems that the data line is correctly functioning but the clock line is completely unstable which means comms don't work
+ - ok not sure what the problem actually was, took the pressure/temp sensor off the board and it definitely works, I think the instability was just not having a good probe point (really should put more test points), haven't put it back on but polling reading data from the GPS works now
