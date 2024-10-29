@@ -194,3 +194,19 @@ Now that I have something assembled in a reasonable fashion I can start making s
 - SPI, FRAM, and littleFS demo all work
 - Working on getting I2C to work, it seems that the data line is correctly functioning but the clock line is completely unstable which means comms don't work
  - ok not sure what the problem actually was, took the pressure/temp sensor off the board and it definitely works, I think the instability was just not having a good probe point (really should put more test points), haven't put it back on but polling reading data from the GPS works now
+
+
+10/28/2024 - Flew flight code yesterday that I was fairly confident in and had tested prior to flight. The intention was to log GPS data to the littleFS partition on the the board once every 30s during flight. This was to confirm basic operation in a minimal structure and validate the ability to record data during flight. Unfortunately I didn't get any data back. Based on the state of the filesystem on return it does appear that the system started ~8 times during the course of about 5 hours. Restarts during flight are not unexpected but for the system to have collected no data on the ground is confusing for sure. The system was plugged in and running for ~30 minutes before release so I'm not sure why there aren't any logs from that time.
+
+- I know that the system was plugged into the battery because the `boot_count` value increased, also the battery voltage was about ~3.8v on return.
+- I know that the code on the board was valid because I tested it on the way there and tested it on return and both times it logged valid data.
+
+My theory is essentially that somewhere under 40 degrees F that the system suffers some power or other issue due to temperature (the LSI stops operating which stops the log timer, the battery/power system voltage drops too low (~100mV), etc.). 
+
+In a related manner, if I2C comms with the GPS failed the system would hang idefinitely (a fix for this has been implemented).
+
+I'm not satisfied with a temperature explanation though since the system did restart multiple times and it seems reasonable that it would've succeeded logging something at some point. Other than the environment the only other thing different from the rest of my testing was the single piece of duct tape hold the board to the side of the plastic container it flew in. I doubt that was the problem.
+
+Currently my plans to try and reproduce involve buying dry ice and leaving the system running in a cooler for an hour or two while recording temperature separately.
+
+Suffice it to say that this was a disappointing and concerning result for NS-129, hopefully NS-130 is better.
