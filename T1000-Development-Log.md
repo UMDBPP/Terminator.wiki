@@ -186,22 +186,21 @@ Now that I have something assembled in a reasonable fashion I can start making s
 
 # Digital Board Revision 1 (V0.1, T1001)
 
-10/20/2024 - assembled the revision and got the device to present and connect over USB DFU. Oddly it presents as an STM32L412 when it's an STM32L422. I think that's a bug in the STM32CubeProgrammer application since I seriously doubt Mouser sent me the wrong part and that the package marking is wrong. Either way the device is definitely working better on this board than the previous one. Excited to run software on it and get it hooked up to the power stage. 
+10/20/2024 - assembled the revision and got the device to present and connect over USB DFU. Oddly it presents as an STM32L412 when it's an STM32L422. I think that's a bug in the STM32CubeProgrammer application since I seriously doubt Mouser sent me the wrong part and that the package marking is wrong. Either way the device is definitely working better on this board than the previous one. Excited to run software on it and get it hooked up to the power stage.
 
 ![alt text](SCR-20241020-pmj.png)
 
 - PWM output works
 - SPI, FRAM, and littleFS demo all work
 - Working on getting I2C to work, it seems that the data line is correctly functioning but the clock line is completely unstable which means comms don't work
- - ok not sure what the problem actually was, took the pressure/temp sensor off the board and it definitely works, I think the instability was just not having a good probe point (really should put more test points), haven't put it back on but polling reading data from the GPS works now
-
+- ok not sure what the problem actually was, took the pressure/temp sensor off the board and it definitely works, I think the instability was just not having a good probe point (really should put more test points), haven't put it back on but polling reading data from the GPS works now
 
 10/28/2024 - Flew flight code yesterday that I was fairly confident in and had tested prior to flight. The intention was to log GPS data to the littleFS partition on the the board once every 30s during flight. This was to confirm basic operation in a minimal structure and validate the ability to record data during flight. Unfortunately I didn't get any data back. Based on the state of the filesystem on return it does appear that the system started ~8 times during the course of about 5 hours. Restarts during flight are not unexpected but for the system to have collected no data on the ground is confusing for sure. The system was plugged in and running for ~30 minutes before release so I'm not sure why there aren't any logs from that time.
 
 - I know that the system was plugged into the battery because the `boot_count` value increased, also the battery voltage was about ~3.8v on return.
 - I know that the code on the board was valid because I tested it on the way there and tested it on return and both times it logged valid data.
 
-My theory is essentially that somewhere under 40 degrees F that the system suffers some power or other issue due to temperature (the LSI stops operating which stops the log timer, the battery/power system voltage drops too low (~100mV), etc.). 
+My theory is essentially that somewhere under 40 degrees F that the system suffers some power or other issue due to temperature (the LSI stops operating which stops the log timer, the battery/power system voltage drops too low (~100mV), etc.).
 
 In a related manner, if I2C comms with the GPS failed the system would hang idefinitely (a fix for this has been implemented).
 
@@ -210,3 +209,22 @@ I'm not satisfied with a temperature explanation though since the system did res
 Currently my plans to try and reproduce involve buying dry ice and leaving the system running in a cooler for an hour or two while recording temperature separately.
 
 Suffice it to say that this was a disappointing and concerning result for NS-129, hopefully NS-130 is better.
+
+10/31/2024 - Well now the GPS is not cooperating. I got lock yesterday after maybe 20ish minutes but it was off by 30+ miles. Time was correct. Have tried reseating a different GPS from the first assembly attempt but no luck getting a lock yet.
+
+I've also been working on a MS5607 driver. I believe the software is functioning correctly but for some reason two different pieces I tried both refuse to return data sometimes and trigger my software I2C timeout (probably over 10 ms since I can see when it happens). This is pretty frustrating since I'm not sure if it's a HW or SW problem. I don't really see it being a HW problem at 100kHz over a fairly short distance.
+
+But I do have one success to report. I just ran the power stage off the battery for the first time and easily cut some 550 paracord.
+
+- Open circuit batt voltage: ~3.7v
+- Nichrome resistance: 0.3 Ohm
+- Duty Cycle: 25%
+
+While powered on the voltage drop of the battery compared to the open circuit config was only about 70mV, this will be higher at altitude I think due to the temperature difference but it doesn't concern me right now. I didn't have too much of a reason to be worried about this particular part of the design but I'm very glad to have confirmed that the battery can supply the requisite amount of current for a cut.
+
+11/03/2024 - So I tried replacing both the GPS and the antenna and it still isn't getting position lock. Looks like the antenna trace impedance is more like 45 Ohms instead of 50. I still don't think this explains why it was working originally but it's the only thing I can think of as being an issue right now. Guess another revision is in the cards for that issue.
+
+I've adjusted LPTIM1 to be much closer to a true 30 second timer. I've also added a 30 second interval count that I'm going to use as a trigger for NS-130 this week. I'm thinking that a cut attempt at 45 minutes is a good plan. I ran a test outside in the 40 something degree weather for 30 minutes and it cut right on time. Completely burned out the nichrome I was using though. I've also confirmed that the screw holes I have to hold the nichrome will work quite nicely on the V0.1 cutdown power stage I have coming in tomorrow. After that I'll have to test in the pressure chamber, cold box, and do a design review.
+
+![alt text](SCR-20241103-s90.png)
+![alt text](SCR-20241103-s9d.png)
