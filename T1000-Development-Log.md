@@ -228,3 +228,17 @@ I've adjusted LPTIM1 to be much closer to a true 30 second timer. I've also adde
 
 ![alt text](SCR-20241103-s90.png)
 ![alt text](SCR-20241103-s9d.png)
+
+11/11/2024 - A few new things. NS-130 pushed back to this weekend.
+
+- Closed loop PID works for cutdown purposes. No idea what the transient response is right now but that isn't crucial for this flight test. The point is that it nicely stabilizes to a constant current across the nichrome which is plenty sufficient for cutting.
+- Cold box testing is a partial success so far. Got the system down to -49.9 C after about 20 minutes at which point it shut off. It spent overnight in the cooler and in the morning there was still dry ice left so I imagine it spent a fairly significant amount of time at that temperature. Seems to be working completely fine today so no permanent damage so far. -50 C is definitely where I would expect to see things stop working so it's good to know that the system will function and record data down to that point. Further testing needed to ensure that container insulation will allow for operation during the entire test flight and also allow me to confirm that cutdown will work down to that temperature.
+ - If insulation isn't enough I'll throw a chemical handwarmer in there on the launch pad.
+- Still working on trying to see if I can get the system reading data from an external GPS module over USART. Transmission works fine for dumping log files but not reading for whatever reason.
+ - I have a board revision in that cleans up the GPS area of the board (tuning antenna line impedance and better grounding). I'd like to try and assemble it before launch but I think the timeline is too tight.
+ - I think my best bet is to get the external module working, then I can test geofence logic in flight, and also log data.
+- The MS5607 driver works now. I want to work on it more but essentially I added 20ms delays between writing commands and reading and it's working consistently with what looks like good results. Not the cleanest solution but it works for now.
+- The first overnight cold box test I did lasted about 2.5 hours with a successful cut at 45 minutes. The data from the test didn't save properly but I dumped the contents of the FRAM and was able to see most of it. For whatever reason it looks like it only got down to -2 C on that test but it's a useful confirmation of battery life either way. The string used was the nano-cord used in the current cutdown devices since it's the easiest to use right now. I'm planning on flying that for NS-130 since it not only gives the best chances for a successful cut, but is also the easiest to configure with the current layout of the cutdown power stage.
+- I added internal watchdog support, should reset the chip if not reset within 32 seconds (the longest interval I could set). Not tested but hasn't been interrupting data collection at least.
+- Still have not gotten to playing with the SX1262 on board. I full intend on running it through it's paces after this flight. For now I want to focus on getting something out of this flight (data for the full duration, a successful cut).
+- 
