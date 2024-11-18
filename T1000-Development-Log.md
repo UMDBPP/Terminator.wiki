@@ -241,4 +241,48 @@ I've adjusted LPTIM1 to be much closer to a true 30 second timer. I've also adde
 - The first overnight cold box test I did lasted about 2.5 hours with a successful cut at 45 minutes. The data from the test didn't save properly but I dumped the contents of the FRAM and was able to see most of it. For whatever reason it looks like it only got down to -2 C on that test but it's a useful confirmation of battery life either way. The string used was the nano-cord used in the current cutdown devices since it's the easiest to use right now. I'm planning on flying that for NS-130 since it not only gives the best chances for a successful cut, but is also the easiest to configure with the current layout of the cutdown power stage.
 - I added internal watchdog support, should reset the chip if not reset within 32 seconds (the longest interval I could set). Not tested but hasn't been interrupting data collection at least.
 - Still have not gotten to playing with the SX1262 on board. I full intend on running it through it's paces after this flight. For now I want to focus on getting something out of this flight (data for the full duration, a successful cut).
-- 
+
+## NS-130
+11/18/2024 - Flew on NS-130, it cut the line and it recorded data from the full flight! Curiously the battery voltage on return was only 3.7v so maybe it was almost dead, not sure. Either way full success.
+
+#### Log of cut
+```
+193,119,batt 3264
+193,120,9706,-218
+$$193,120,0,0.0,0,0.0,0,0,0 
+193,120,batt 3280
+193,120, cut 0 int trig: int cnt at 0
+193, start cut 0 at 0
+193, 121, end cut 0 at 0
+193, 121, 0 isns: 984 duty: 29 
+193,121,9443,-225
+$$193,121,0,0.0,0,0.0,0,0,0 
+193,121,batt 3247
+193,121, cut 1 int trig: int cnt at 0
+193, start cut 1 at 0
+193, 122, end cut 1 at 0
+193, 122, 1 isns: 996 duty: 30 
+193,122,9154,-225
+$$193,122,0,0.0,0,0.0,0,0,0 
+193,122,batt 3228
+193,122, cut 2 int trig: int cnt at 0
+193, start cut 2 at 0
+193, 123, end cut 2 at 0
+193, 123, 2 isns: 1020 duty: 30 
+193,123,8853,-212
+$$193,123,0,0.0,0,0.0,0,0,0 
+193,123,batt 3216
+193,123, cut 3 int trig: int cnt at 0
+193, start cut 3 at 0
+193, 124, end cut 3 at 0
+193, 124, 3 isns: 989 duty: 29 
+193,124,8522,-185
+```
+
+- The two hot hands foot warmers tapped around the battery clearly did the job, also the insulative box did it's job too.
+- No GPS data at all, need to look into this more because I expected at least something.
+- Pressure temp look good throughout the flight, max altitude seems correct as well. Lowest temp was -20 C roughly, cut at ~50,000 feet and -2 C
+- Burst was around ~74k feet, started detecting descent at ~48k, obviously a more intelligent burst detection algorithm is needed
+- Also sort of unrelated but I really need to figure out why the battery voltage measurement is just incorrect
+
+Great proof of concept flight, next steps are more in-depth characterization of system performance with bench equipment.
